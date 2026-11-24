@@ -55,7 +55,7 @@ public class DeleteTokenIT extends LightweightPluginDaemonTest {
     userRestSession
         .delete(SERVICEUSER_BASE_URL + SERVICEUSER_NAME + "/tokens/" + SERVICEUSER_TOKEN_ID)
         .assertNotFound();
-    adminRestSession.put("/groups/" + OWNER_GROUP_NAME + "/members/" + user.id());
+    var unused = adminRestSession.put("/groups/" + OWNER_GROUP_NAME + "/members/" + user.id());
     userRestSession
         .delete(SERVICEUSER_BASE_URL + SERVICEUSER_NAME + "/tokens/" + SERVICEUSER_TOKEN_ID)
         .assertNoContent();
