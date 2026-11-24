@@ -1,5 +1,8 @@
-load("//tools/bzl:junit.bzl", "junit_tests")
-load("//tools/bzl:plugin.bzl", "PLUGIN_DEPS", "PLUGIN_TEST_DEPS", "gerrit_plugin")
+load(
+    "@com_googlesource_gerrit_bazlets//:gerrit_plugin.bzl",
+    "gerrit_plugin",
+    "gerrit_plugin_tests",
+)
 
 gerrit_plugin(
     name = "serviceuser",
@@ -13,22 +16,14 @@ gerrit_plugin(
     ],
     resource_jars = ["//plugins/serviceuser/web:serviceuser"],
     resources = glob(["src/main/resources/**/*"]),
-    deps = [
-        "//java/com/google/gerrit/gpg",
-        "//lib/bouncycastle:bcpg-neverlink",
-        "//lib/bouncycastle:bcprov-neverlink",
-    ]
 )
 
-junit_tests(
+gerrit_plugin_tests(
     name = "serviceuser_tests",
-    testonly = 1,
     srcs = glob([
         "src/test/java/**/*Test.java",
         "src/test/java/**/*IT.java",
     ]),
+    plugin = "serviceuser",
     tags = ["serviceuser"],
-    deps = PLUGIN_TEST_DEPS + PLUGIN_DEPS + [
-        ":serviceuser__plugin",
-    ],
 )
