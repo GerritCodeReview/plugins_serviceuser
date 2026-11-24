@@ -13,6 +13,11 @@ gerrit_plugin(
     ],
     resource_jars = ["//plugins/serviceuser/web:serviceuser"],
     resources = glob(["src/main/resources/**/*"]),
+    deps = [
+        "//java/com/google/gerrit/gpg",
+        "//lib/bouncycastle:bcpg-neverlink",
+        "//lib/bouncycastle:bcprov-neverlink",
+    ]
 )
 
 junit_tests(
@@ -20,6 +25,7 @@ junit_tests(
     testonly = 1,
     srcs = glob([
         "src/test/java/**/*Test.java",
+        "src/test/java/**/*IT.java",
     ]),
     tags = ["serviceuser"],
     deps = PLUGIN_TEST_DEPS + PLUGIN_DEPS + [

@@ -42,8 +42,10 @@ import java.io.IOException;
 
 public class ServiceUserUpdatedEmailDecorator implements EmailDecorator {
   public enum Operation {
+    ADD_GPG_KEY("A GPG key was added."),
     ADD_SSH_KEY("An SSH key was added."),
     CREATE_TOKEN("An authentication token was created."),
+    DELETE_GPG_KEY("A GPG key was deleted."),
     INACTIVATE("The service user was inactivated."),
     DELETE_SSH_KEY("An SSH key was deleted."),
     DELETE_TOKEN("An authentication token was deleted."),

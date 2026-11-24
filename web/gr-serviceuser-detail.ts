@@ -25,9 +25,11 @@ import {AccountCapabilityInfo} from './plugin';
 import {ConfigInfo, ServiceUserInfo} from './gr-serviceuser-create';
 import {GrServiceUserSshPanel} from './gr-serviceuser-ssh-panel';
 import {GrServiceUserTokens} from './gr-serviceuser-tokens';
+import {GrServiceUserGpgPanel} from './gr-serviceuser-gpg-panel';
 
 import './gr-serviceuser-ssh-panel';
 import './gr-serviceuser-tokens';
+import './gr-serviceuser-gpg-panel';
 
 const NOT_FOUND_MESSAGE = 'Not Found';
 
@@ -38,6 +40,9 @@ export class GrServiceUserDetail extends LitElement {
 
   @query('#httpPass')
   httpPass!: GrServiceUserTokens;
+
+  @query('#gpgEditor')
+  gpgEditor!: GrServiceUserGpgPanel;
 
   @query('#serviceUserFullNameInput')
   serviceUserFullNameInput!: HTMLInputElement;
@@ -83,6 +88,9 @@ export class GrServiceUserDetail extends LitElement {
 
   @state()
   httpPasswordAllowed = false;
+
+  @state()
+  gpgKeysEnabled = false;
 
   @property({type: String})
   fullName?: String;
@@ -238,6 +246,7 @@ export class GrServiceUserDetail extends LitElement {
                     id="sshEditor"
                   ></gr-serviceuser-ssh-panel>
                 </fieldset>
+                ${this.renderGpgKeysForm()}
               </fieldset>
             </fieldset>
           </div>
@@ -303,6 +312,20 @@ export class GrServiceUserDetail extends LitElement {
     return html`${this.getCurrentOwnerGroup()}`;
   }
 
+  private renderGpgKeysForm() {
+    if (this.gpgKeysEnabled) {
+      return html`
+        <fieldset>
+          <h3 id="GPGKeys">GPG keys</h3>
+          <gr-serviceuser-gpg-panel
+            id="gpgEditor"
+          ></gr-serviceuser-gpg-panel>
+        </fieldset>
+      `;
+    }
+    return html``;
+  }
+
   private renderHttpCredentialsForm() {
     if (this.httpPasswordAllowed) {
       return html`
@@ -326,6 +349,7 @@ export class GrServiceUserDetail extends LitElement {
 
     const promises = [];
 
+    promises.push(this.getServerConfig());
     promises.push(this.getPluginConfig());
     promises.push(this.getServiceUser());
 
@@ -333,6 +357,9 @@ export class GrServiceUserDetail extends LitElement {
       this.sshEditor.loadData(this.pluginRestApi);
       if (this.httpPasswordAllowed) {
         this.httpPass.loadData(this.pluginRestApi);
+      }
+      if (this.gpgKeysEnabled) {
+        this.gpgEditor.loadData(this.pluginRestApi);
       }
 
       this.dispatchEvent(
@@ -384,6 +411,14 @@ export class GrServiceUserDetail extends LitElement {
         this.ownerAllowed = config.allow_owner || this.isAdmin;
         this.httpPasswordAllowed = config.allow_http_password || this.isAdmin;
       });
+  }
+
+  private getServerConfig() {
+    return this.pluginRestApi
+      .getConfig()
+      .then(config => {
+        this.gpgKeysEnabled = config?.gerrit?.edit_gpg_keys === true;
+      })
   }
 
   private getServiceUser() {
