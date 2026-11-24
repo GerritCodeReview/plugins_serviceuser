@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d61d74_8735f27a",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/DeleteGpgKey.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003873
+      },
+      "writtenOn": "2026-11-24T13:48:23Z",
+      "side": 1,
+      "message": "The `DeleteGpgKey` is not a `@Singleton`, probably by mistake. I guess that injecting just `DeleteGpgKey` would also work here but then I would rather first make the `DeleteGpgKey` a `@Singleton` in Gerrit core.",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c8c189_bc5a6671",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/GetGpgKey.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003873
+      },
+      "writtenOn": "2026-11-24T13:48:23Z",
+      "side": 1,
+      "message": "`GpgKeys.Get` is a `@Singleton`, injecting `Provider\u003cGpgKeys.Get\u003e` is unjustified\n\n```suggestion\n  private final GpgKeys.Get getGpgKey;\n```",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0778d34_cb5d7e2d",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/GetGpgKeys.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003873
+      },
+      "writtenOn": "2026-11-24T13:48:23Z",
+      "side": 1,
+      "message": "GpgKeys is a `@Singleton` which means that there is no justification for injecting `Provider\u003cGpgKeys\u003e`.\n```suggestion\n  private final GpgKeys gpgKeys;\n```",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa919ea5_e9306cdb",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/GpgKeysCollection.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003873
+      },
+      "writtenOn": "2026-11-24T13:48:23Z",
+      "side": 1,
+      "message": "```suggestion\n  private final GpgKeys gpgKeys;\n```",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae9b955_839defa4",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/GpgKeysCollection.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003873
+      },
+      "writtenOn": "2026-11-24T13:48:23Z",
+      "side": 1,
+      "message": "```suggestion\n  private final GetGpgKeys list;\n```",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634c2c58_cf1548d6",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/PostGpgKeys.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003873
+      },
+      "writtenOn": "2026-11-24T13:48:23Z",
+      "side": 1,
+      "message": "```suggestion\n  private final com.google.gerrit.gpg.server.PostGpgKeys postGpgKeys;\n```",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
