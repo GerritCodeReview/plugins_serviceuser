@@ -52,6 +52,24 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd19faa_9e99c3dc",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/GetGpgKey.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1065256
+      },
+      "writtenOn": "2026-11-24T15:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1c8c189_bc5a6671",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0778d34_cb5d7e2d",
@@ -65,6 +83,24 @@
       "writtenOn": "2026-11-24T13:48:23Z",
       "side": 1,
       "message": "GpgKeys is a `@Singleton` which means that there is no justification for injecting `Provider\u003cGpgKeys\u003e`.\n```suggestion\n  private final GpgKeys gpgKeys;\n```",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "752a0749_f4ee330c",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/GetGpgKeys.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1065256
+      },
+      "writtenOn": "2026-11-24T15:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0778d34_cb5d7e2d",
       "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
@@ -86,6 +122,24 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f53300_01ffc942",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/GpgKeysCollection.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1065256
+      },
+      "writtenOn": "2026-11-24T15:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa919ea5_e9306cdb",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ae9b955_839defa4",
@@ -103,6 +157,24 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee787bd_15b00964",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/GpgKeysCollection.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1065256
+      },
+      "writtenOn": "2026-11-24T15:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ae9b955_839defa4",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "634c2c58_cf1548d6",
@@ -116,6 +188,24 @@
       "writtenOn": "2026-11-24T13:48:23Z",
       "side": 1,
       "message": "```suggestion\n  private final com.google.gerrit.gpg.server.PostGpgKeys postGpgKeys;\n```",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "076f1866_ce0a50c9",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/PostGpgKeys.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1065256
+      },
+      "writtenOn": "2026-11-24T15:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634c2c58_cf1548d6",
       "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
