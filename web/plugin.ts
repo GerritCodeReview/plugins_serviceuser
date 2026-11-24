@@ -20,6 +20,7 @@ import '@gerritcodereview/typescript-api/gerrit';
 import './gr-serviceuser-create';
 import './gr-serviceuser-detail';
 import './gr-serviceuser-list';
+import './gr-serviceuser-gpg-panel';
 
 declare global {
   interface Window {

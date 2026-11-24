@@ -15,11 +15,13 @@
 package com.googlesource.gerrit.plugins.serviceuser;
 
 import com.google.gerrit.extensions.restapi.RestView;
+import com.google.gerrit.gpg.server.GpgKey;
 import com.google.gerrit.server.IdentifiedUser;
 import com.google.gerrit.server.account.AccountResource;
 import com.google.gerrit.server.account.AccountSshKey;
 import com.google.gerrit.server.account.AuthToken;
 import com.google.inject.TypeLiteral;
+import org.bouncycastle.openpgp.PGPPublicKeyRing;
 
 public class ServiceUserResource extends AccountResource {
   static final TypeLiteral<RestView<ServiceUserResource>> SERVICE_USER_KIND =
@@ -30,6 +32,9 @@ public class ServiceUserResource extends AccountResource {
 
   static final TypeLiteral<RestView<Token>> SERVICE_USER_TOKEN_KIND =
       new TypeLiteral<RestView<Token>>() {};
+
+  static final TypeLiteral<RestView<GpgKeyResource>> SERVICE_USER_GPG_KEY_KIND =
+      new TypeLiteral<RestView<GpgKeyResource>>() {};
 
   ServiceUserResource(IdentifiedUser user) {
     super(user);
@@ -50,6 +55,24 @@ public class ServiceUserResource extends AccountResource {
 
     AccountSshKey getSshKey() {
       return sshKey;
+    }
+  }
+
+  static class GpgKeyResource extends ServiceUserResource {
+    private final PGPPublicKeyRing keyRing;
+
+    GpgKeyResource(IdentifiedUser user, PGPPublicKeyRing keyRing) {
+      super(user);
+      this.keyRing = keyRing;
+    }
+
+    GpgKeyResource(GpgKey gpgKey) {
+      super(gpgKey.getUser());
+      this.keyRing = gpgKey.getKeyRing();
+    }
+
+    PGPPublicKeyRing getKeyRing() {
+      return keyRing;
     }
   }
 
