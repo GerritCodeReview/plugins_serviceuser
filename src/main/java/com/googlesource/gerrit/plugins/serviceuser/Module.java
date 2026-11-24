@@ -27,15 +27,26 @@ import com.google.gerrit.extensions.registration.DynamicMap;
 import com.google.gerrit.extensions.registration.DynamicSet;
 import com.google.gerrit.extensions.restapi.RestApiModule;
 import com.google.gerrit.extensions.webui.TopMenu;
+import com.google.gerrit.server.config.GerritServerConfig;
 import com.google.gerrit.server.events.EventListener;
 import com.google.gerrit.server.git.meta.VersionedConfigFile;
 import com.google.gerrit.server.git.validators.CommitValidationListener;
 import com.google.inject.AbstractModule;
+import com.google.inject.Inject;
 import com.google.inject.Provides;
 import com.google.inject.assistedinject.FactoryModuleBuilder;
 import com.googlesource.gerrit.plugins.serviceuser.email.ServiceUserEmailModule;
+import org.eclipse.jgit.lib.Config;
 
 class Module extends AbstractModule {
+  private final boolean enableSignedPush;
+  private final boolean editGpgKeys;
+
+  @Inject
+  Module(@GerritServerConfig Config cfg) {
+    this.enableSignedPush = cfg.getBoolean("receive", null, "enableSignedPush", false);
+    this.editGpgKeys = cfg.getBoolean("gerrit", null, "editGpgKeys", true);
+  }
 
   @Override
   protected void configure() {
@@ -81,6 +92,9 @@ class Module extends AbstractModule {
             delete(SERVICE_USER_KIND, "owner").to(PutOwner.class);
           }
         });
+    if (enableSignedPush && editGpgKeys) {
+      install(new GpgModule());
+    }
     install(new HttpModule());
     install(StorageCache.module());
     install(new ServiceUserEmailModule());
