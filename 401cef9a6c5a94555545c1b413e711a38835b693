@@ -22,6 +22,30 @@
       },
       "revId": "401cef9a6c5a94555545c1b413e711a38835b693",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63062d30_7f49edc8",
+        "filename": "BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1065256
+      },
+      "writtenOn": "2026-11-26T07:42:46Z",
+      "side": 1,
+      "message": "No, that should be provided by Gerrit. I had forgotten to push that change. Done now and in the same topic.",
+      "parentUuid": "0d8ec575_d9a28750",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "revId": "401cef9a6c5a94555545c1b413e711a38835b693",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
