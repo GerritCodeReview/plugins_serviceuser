@@ -18,6 +18,24 @@
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2181c8_751c4270",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/DeleteGpgKey.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1065256
+      },
+      "writtenOn": "2026-11-26T12:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18d61d74_8735f27a",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ac8986_294d4cc1",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-24T14:08:00Z",
       "side": 1,
       "message": "```suggestion\n    if (resp.isNone()) {\n```\n\nFurther, the `DeleteGpgKey.apply` either returns `Respone.none()` or throws: in principle this check is unnecessary here but we can keep it for safety because the observed behaviour in the core class is not documented, therefore not guaranteed.",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c156f4_effdaa9e",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/DeleteGpgKey.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1065256
+      },
+      "writtenOn": "2026-11-26T12:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ac8986_294d4cc1",
       "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     },
@@ -223,6 +259,24 @@
       "writtenOn": "2026-11-24T14:08:00Z",
       "side": 1,
       "message": "This is not fully correct: any key specified in the `input.delete` which is not found is silently ignored in the `apply` method. This means, that `delete` will be true if we specify a non-existing key for deletion, but actually nothing was deleted.",
+      "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954e4908_9e09b220",
+        "filename": "src/main/java/com/googlesource/gerrit/plugins/serviceuser/PostGpgKeys.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1065256
+      },
+      "writtenOn": "2026-11-26T12:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c5e34e1_a8afb694",
       "revId": "81c5549bdbce9862f23cde7dbf0d634ff38a7599",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
